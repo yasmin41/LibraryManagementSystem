@@ -6,7 +6,7 @@ This is a simple **Library Management System** built using **ASP.NET Razor Pages
 
 ## 🌟 What You Can Do
 
-### Visitors
+### Guest
 - Can view the list of books.
 - Can search for books.
 - Cannot borrow or return books.
