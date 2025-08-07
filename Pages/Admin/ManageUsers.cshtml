@@ -1,0 +1,53 @@
+﻿@page
+@model LibraryManagementSystem.Pages.Admin.ManageUsersModel
+@{
+    Layout = "_Layout";
+}
+
+<h2>Manage Users</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.Username</td>
+                <td>@user.Role</td>
+                <td>
+                    @if (user.Role != "Admin")
+                    {
+                        <form method="post" asp-page-handler="Delete" class="d-inline">
+                            <input type="hidden" name="Username" value="@user.Username" />
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    }
+                    <a href="?usernameToEdit=@user.Username" class="btn btn-primary btn-sm">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.EditUser != null)
+{
+    <h3>Edit User</h3>
+    <form method="post" asp-page-handler="Edit">
+        <input type="hidden" asp-for="EditUser.Username" />
+        <p>Username: <strong>@Model.EditUser.Username</strong></p>
+
+        <label>Role:</label>
+        <select asp-for="EditUser.Role" class="form-control">
+            <option>User</option>
+            <option>Admin</option>
+        </select>
+
+        <button type="submit" class="btn btn-success mt-2">Save Changes</button>
+    </form>
+}

@@ -1,0 +1,5 @@
+admin,123,Admin,0000000000,admin@email.com,true
+
+mena,hkdz123,Yasmin Hababa,0789753399,yasmin.sy41@gmail,false
+yuna,yuna2005,rama albaradei,0789814446,ramaalbaradei@gmail.com,false
+nero,5830930,Nermeen,0777763489,nero@gmail.com,false
